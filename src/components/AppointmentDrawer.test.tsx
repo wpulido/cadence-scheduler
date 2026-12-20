@@ -75,4 +75,32 @@ describe("AppointmentDrawer conflict validation", () => {
     ).toBeInTheDocument();
     expect(submitBtn).toBeEnabled();
   });
+
+  it("previews freed and filled slots before confirming a move in edit mode", async () => {
+    const user = userEvent.setup();
+    useSchedulerStore.setState({
+      selectedDate: "2027-01-12",
+      drawer: {
+        mode: "edit",
+        appointmentId: "apt-existing",
+      },
+      toasts: [],
+    });
+
+    renderWithQuery(
+      <AppointmentDrawer
+        clinicians={CLINICIANS}
+        appointments={MOCK_APPOINTMENTS}
+      />
+    );
+
+    expect(screen.queryByText(/Move summary/i)).not.toBeInTheDocument();
+
+    // Shift Camila Herrera from 9:00 AM (540) to 10:30 AM (630)
+    await user.selectOptions(screen.getByLabelText(/Start Time/i), "630");
+
+    expect(screen.getByText(/Move summary/i)).toBeInTheDocument();
+    expect(screen.getByText(/9:00 AM – 10:00 AM/i)).toBeInTheDocument();
+    expect(screen.getByText(/10:30 AM – 11:30 AM/i)).toBeInTheDocument();
+  });
 });

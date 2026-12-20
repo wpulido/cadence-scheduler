@@ -1,0 +1,105 @@
+/* Keep date and resource. Name conflicts before confirmation. */
+.ts-roster {
+  box-sizing: border-box;
+  display: grid;
+  isolation: isolate;
+  --space: clamp(.875rem, 2.45vw, 2.5rem);
+  padding: var(--space) clamp(.5rem, 50% - 9rem, var(--space));
+  gap: 1.15rem var(--space);
+  align-items: start;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    "title tools"
+    "work work"
+    "scope detail";
+}
+.ts-roster > * {
+  margin: 0;
+  min-inline-size: 0;
+}
+.ts-roster :where(label, button, input, select, textarea) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+:where(.ts-roster :is(img, video, svg, canvas)) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  object-fit: contain;
+}
+.ts-roster > .title {
+  grid-area: title;
+  font-weight: 610;
+  line-height: 1.18;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  font-size: clamp(1.25rem, 1rem + .65vw, 1.8rem);
+  align-self: center;
+}
+.ts-roster > .tools {
+  grid-area: tools;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem 1rem;
+  justify-content: end;
+}
+.ts-roster > .work {
+  grid-area: work;
+  font-variant-numeric: tabular-nums;
+  overflow-x: auto;
+}
+.ts-roster > .scope {
+  grid-area: scope;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .65rem 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+.ts-roster > .detail {
+  grid-area: detail;
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+@media (max-width: 920px) {
+  .ts-roster {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(5, auto);
+    grid-template-areas:
+      "title"
+      "tools"
+      "work"
+      "scope"
+      "detail";
+    min-block-size: auto;
+  }
+  .ts-roster > .tools {
+    justify-content: start;
+    flex-direction: row;
+    align-items: center;
+  }
+}
+.ts-roster {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+}
+.ts-roster > .title {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-weight: 520;
+  letter-spacing: normal;
+}
+.ts-roster > .tools {
+  font-weight: 470;
+  letter-spacing: normal;
+}
+.ts-roster :where(button, input, select, textarea) {
+  font: inherit;
+}
+.ts-roster [hidden]:not([hidden="until-found"]) {
+  display: none;
+}

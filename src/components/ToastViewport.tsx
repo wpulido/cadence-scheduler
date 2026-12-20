@@ -14,15 +14,15 @@ export function ToastViewport() {
     <div
       aria-live="polite"
       aria-label="Notifications"
-      className="fixed right-4 bottom-4 z-50 flex w-full max-w-sm flex-col gap-2"
+      className="fixed right-4 bottom-4 z-50 flex w-[calc(100%-2rem)] max-w-sm flex-col gap-2"
     >
       {toasts.map((toast) => {
         const styles =
           toast.variant === "error"
-            ? "border-rose-300 bg-rose-50 text-rose-950"
+            ? "ts-conflict-hatch border"
             : toast.variant === "success"
-              ? "border-emerald-300 bg-emerald-50 text-emerald-950"
-              : "border-slate-300 bg-white text-slate-900";
+              ? "border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-ink)]"
+              : "border-[var(--border-subtle)] bg-[var(--bg-surface-raised)] text-[var(--text-primary)]";
 
         const Icon =
           toast.variant === "error"
@@ -37,20 +37,20 @@ export function ToastViewport() {
             role="status"
             className={`flex items-start gap-3 rounded-xl border p-3.5 shadow-lg ${styles}`}
           >
-            <Icon className="mt-0.5 h-4 w-4 shrink-0" />
+            <Icon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold">{toast.title}</p>
               {toast.description && (
-                <p className="mt-0.5 text-xs opacity-85">{toast.description}</p>
+                <p className="mt-0.5 text-xs opacity-90">{toast.description}</p>
               )}
             </div>
             <button
               type="button"
               onClick={() => dismissToast(toast.id)}
               aria-label="Dismiss notification"
-              className="rounded-md p-1 opacity-60 hover:opacity-100"
+              className="rounded-md p-1 opacity-70 hover:opacity-100"
             >
-              <X className="h-3.5 w-3.5" />
+              <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         );

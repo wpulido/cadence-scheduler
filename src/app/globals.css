@@ -1,23 +1,46 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 :root {
-  --bg-canvas: #f6f7f9;
-  --bg-surface: #ffffff;
-  --border-subtle: #e2e8f0;
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
+  --bg-canvas: #f4f2ec;
+  --bg-surface: #fdfcfa;
+  --bg-surface-raised: #ffffff;
+  --bg-axis: #f7f5ef;
+  --bg-muted: #eeebe3;
+
+  --border-subtle: #e0dcd2;
+  --border-hairline: #ece8df;
+  --border-strong: #c8c2b5;
+
+  --text-primary: #171b20;
+  --text-secondary: #48505a;
+  --text-muted: #656e78;
+
+  --accent-primary: #155249;
+  --accent-primary-hover: #0e3d36;
+  --accent-soft: #e6f0ee;
+  --accent-ring: #1c6b5f;
+
+  --status-ok-bg: #edf5f1;
+  --status-ok-border: #bdd6ca;
+  --status-ok-ink: #174f3f;
+
+  --conflict-bg: #fcf2f3;
+  --conflict-border: #dfb2b8;
+  --conflict-ink: #8f2232;
+  --conflict-stripe: rgba(143, 34, 50, 0.085);
 }
 
 body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-weight: 450;
+  font-weight: 430;
+  line-height: 1.45;
   overflow-x: hidden;
 }
 
@@ -25,9 +48,161 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Taste Skill roster layout grammar */
+.ts-roster {
+  box-sizing: border-box;
+  display: grid;
+  isolation: isolate;
+  max-inline-size: 86rem;
+  margin-inline: auto;
+  --space: clamp(0.875rem, 2.2vw, 2.25rem);
+  padding: clamp(1rem, 2vw, 1.75rem) var(--space) clamp(2rem, 3vw, 3rem);
+  gap: 1.15rem var(--space);
+  align-items: start;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    "title tools"
+    "work work"
+    "scope detail";
+  font-family: "Instrument Sans", system-ui, sans-serif;
+}
+
+.ts-roster > * {
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.ts-roster :where(label, button, input, select, textarea) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+
+.ts-roster > .title {
+  grid-area: title;
+  align-self: center;
+}
+
+.ts-roster > .tools {
+  grid-area: tools;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.75rem;
+  justify-content: end;
+  font-weight: 470;
+  letter-spacing: normal;
+}
+
+.ts-roster > .work {
+  grid-area: work;
+  font-variant-numeric: tabular-nums;
+}
+
+.ts-roster > .scope {
+  grid-area: scope;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ts-roster > .detail {
+  grid-area: detail;
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+}
+
+@media (max-width: 920px) {
+  .ts-roster {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(5, auto);
+    grid-template-areas:
+      "title"
+      "tools"
+      "work"
+      "scope"
+      "detail";
+    min-block-size: auto;
+  }
+
+  .ts-roster > .tools {
+    justify-content: start;
+  }
+}
+
+.ts-title {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-weight: 520;
+  letter-spacing: normal;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.ts-nav-control {
+  font-weight: 470;
+  letter-spacing: normal;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.ts-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 0.625rem;
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  padding: 0.5625rem 0.95rem;
+  transition: background-color 140ms ease, opacity 140ms ease;
+}
+
+.ts-button:hover:not(:disabled) {
+  background-color: var(--accent-primary-hover);
+}
+
+.ts-button:focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 2px;
+}
+
+.ts-button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* Conflict texture + text pattern (operations subskill) */
+.ts-conflict-hatch {
+  background-color: var(--conflict-bg);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 8px,
+    var(--conflict-stripe) 8px,
+    var(--conflict-stripe) 11px
+  );
+  border-color: var(--conflict-border);
+  color: var(--conflict-ink);
+}
+
+/* Focus visibility */
+:where(button, a, input, select, textarea, [role="button"]):focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 2px;
+}
+
+/* Drawer animation */
 .drawer-panel {
   transform: translateX(100%);
-  transition: transform 0.6s cubic-bezier(0.87, 0, 0.13, 1);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
@@ -36,12 +211,13 @@ body {
 }
 
 .drawer-backdrop {
-  transition: opacity 0.45s cubic-bezier(0.87, 0, 0.13, 1);
+  transition: opacity 0.24s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .drawer-panel,
-  .drawer-backdrop {
-    transition-duration: 0.01ms;
+  .drawer-backdrop,
+  .ts-button {
+    transition-duration: 0.01ms !important;
   }
 }

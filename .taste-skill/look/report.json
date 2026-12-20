@@ -1,0 +1,297 @@
+{
+ "format": "taste-look/1",
+ "kind": "dashboard",
+ "views": [
+  {
+   "height": 900,
+   "width": 1440,
+   "reduced": false,
+   "scroll": 907,
+   "firstBytes": 172835,
+   "samples": 79,
+   "shape": {
+    "heading": [
+     4,
+     6,
+     40,
+     4
+    ],
+    "media": null,
+    "action": [
+     32,
+     38,
+     20,
+     13
+    ],
+    "rhythm": [],
+    "tones": [
+     29,
+     29,
+     30,
+     30,
+     30,
+     28,
+     30,
+     31,
+     30,
+     31,
+     31,
+     31,
+     30,
+     31,
+     31,
+     31,
+     31,
+     31,
+     31,
+     31,
+     32,
+     31,
+     32,
+     31
+    ],
+    "accent": null
+   },
+   "controls": 129,
+   "findings": [
+    {
+     "level": "review",
+     "code": "covered",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(3)",
+     "what": "Covered control? Check stacking and pointer events."
+    },
+    {
+     "level": "review",
+     "code": "covered",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(4)",
+     "what": "Covered control? Check stacking and pointer events."
+    },
+    {
+     "level": "review",
+     "code": "covered",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(7)",
+     "what": "Covered control? Check stacking and pointer events."
+    },
+    {
+     "level": "review",
+     "code": "covered",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > button:nth-of-type(2)",
+     "what": "Covered control? Check stacking and pointer events."
+    }
+   ],
+   "counts": {
+    "covered": 9
+   },
+   "inspectMs": 1262,
+   "image": "desktop.jpg",
+   "frames": [
+    0,
+    454,
+    907
+   ],
+   "elapsedMs": 1447
+  },
+  {
+   "height": 844,
+   "width": 390,
+   "reduced": false,
+   "scroll": 2209,
+   "firstBytes": 140017,
+   "samples": 88,
+   "shape": {
+    "heading": [
+     4,
+     5,
+     93,
+     3
+    ],
+    "media": null,
+    "action": [
+     12,
+     85,
+     60,
+     8
+    ],
+    "rhythm": []
+   },
+   "controls": 63,
+   "findings": [],
+   "counts": {},
+   "inspectMs": 982,
+   "image": "phone.jpg",
+   "frames": [
+    0,
+    552,
+    1105,
+    1657,
+    2209
+   ],
+   "elapsedMs": 1206
+  },
+  {
+   "height": 768,
+   "width": 1024,
+   "reduced": false,
+   "scroll": 1036,
+   "firstBytes": 140017,
+   "samples": 79,
+   "shape": {
+    "heading": [
+     2,
+     6,
+     42,
+     4
+    ],
+    "media": null,
+    "action": [
+     33,
+     43,
+     20,
+     15
+    ],
+    "rhythm": []
+   },
+   "controls": 129,
+   "findings": [
+    {
+     "level": "review",
+     "code": "covered",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(3)",
+     "what": "Covered control? Check stacking and pointer events."
+    },
+    {
+     "level": "review",
+     "code": "covered",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(4)",
+     "what": "Covered control? Check stacking and pointer events."
+    },
+    {
+     "level": "review",
+     "code": "covered",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(7)",
+     "what": "Covered control? Check stacking and pointer events."
+    },
+    {
+     "level": "review",
+     "code": "covered",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > button:nth-of-type(2)",
+     "what": "Covered control? Check stacking and pointer events."
+    }
+   ],
+   "counts": {
+    "covered": 8
+   },
+   "inspectMs": 982,
+   "image": "1024x768.jpg",
+   "elapsedMs": 998
+  },
+  {
+   "height": 1024,
+   "width": 768,
+   "reduced": false,
+   "scroll": 1059,
+   "firstBytes": 140017,
+   "samples": 79,
+   "shape": {
+    "heading": [
+     2,
+     4,
+     96,
+     3
+    ],
+    "media": null,
+    "action": [
+     15,
+     52,
+     26,
+     12
+    ],
+    "rhythm": []
+   },
+   "controls": 129,
+   "findings": [
+    {
+     "level": "review",
+     "code": "covered",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(3)",
+     "what": "Covered control? Check stacking and pointer events."
+    },
+    {
+     "level": "review",
+     "code": "covered",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(4)",
+     "what": "Covered control? Check stacking and pointer events."
+    },
+    {
+     "level": "review",
+     "code": "covered",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(7)",
+     "what": "Covered control? Check stacking and pointer events."
+    },
+    {
+     "level": "review",
+     "code": "covered",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > button:nth-of-type(2)",
+     "what": "Covered control? Check stacking and pointer events."
+    }
+   ],
+   "counts": {
+    "covered": 8
+   },
+   "inspectMs": 958,
+   "image": "768x1024.jpg",
+   "elapsedMs": 984
+  },
+  {
+   "height": 720,
+   "width": 320,
+   "reduced": true,
+   "scroll": 3158,
+   "firstBytes": 140017,
+   "samples": 82,
+   "shape": {
+    "heading": [
+     4,
+     6,
+     91,
+     7
+    ],
+    "media": null,
+    "action": [
+     10,
+     61,
+     81,
+     5
+    ],
+    "rhythm": []
+   },
+   "controls": 63,
+   "findings": [],
+   "counts": {},
+   "inspectMs": 970,
+   "image": "320x720.jpg",
+   "reflow": [
+    {
+     "standard": 16,
+     "root": 16,
+     "extra": 0
+    },
+    {
+     "standard": 20,
+     "root": 20,
+     "extra": 0
+    },
+    {
+     "standard": 32,
+     "root": 32,
+     "extra": 0
+    }
+   ],
+   "elapsedMs": 1176
+  }
+ ],
+ "readyMs": 2846,
+ "sampledMs": 8666,
+ "elapsedMs": 9142,
+ "overview": "overview.jpg"
+}

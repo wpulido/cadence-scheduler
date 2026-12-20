@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AlertTriangle, CheckCircle2, Trash2, X } from "lucide-react";
 import {
   SLOT_STEP_MINUTES,
@@ -8,6 +8,7 @@ import {
   WORKDAY_START_MINUTES,
   findSlotConflicts,
   formatMinutes,
+  formatTimeRange,
   getAvailableStartSlots,
 } from "@/lib/scheduling";
 import { useSchedulerStore } from "@/store/useSchedulerStore";
@@ -53,6 +54,10 @@ export function AppointmentDrawer({
   const [isMounted, setIsMounted] = useState(Boolean(drawer));
   const [isVisible, setIsVisible] = useState(false);
 
+  const openerRef = useRef<HTMLElement | null>(null);
+  const patientInputRef = useRef<HTMLInputElement | null>(null);
+  const wasOpenRef = useRef(Boolean(drawer));
+
   const existing = useMemo(
     () =>
       drawer?.mode === "edit"
@@ -61,14 +66,23 @@ export function AppointmentDrawer({
     [drawer, appointments]
   );
 
-  // Smooth mount -> slide-in -> slide-out -> unmount lifecycle
+  // Smooth mount -> slide-in -> slide-out -> unmount lifecycle + focus restoration
   useEffect(() => {
     if (drawer) {
+      if (!wasOpenRef.current && typeof document !== "undefined") {
+        openerRef.current =
+          document.activeElement instanceof HTMLElement
+            ? document.activeElement
+            : null;
+      }
+      wasOpenRef.current = true;
       setIsMounted(true);
+
       let raf2 = 0;
       const raf1 = requestAnimationFrame(() => {
         raf2 = requestAnimationFrame(() => {
           setIsVisible(true);
+          patientInputRef.current?.focus();
         });
       });
       return () => {
@@ -78,9 +92,18 @@ export function AppointmentDrawer({
     }
 
     setIsVisible(false);
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      const target = openerRef.current;
+      openerRef.current = null;
+      if (target && target.isConnected) {
+        requestAnimationFrame(() => target.focus());
+      }
+    }
+
     const timer = window.setTimeout(() => {
       setIsMounted(false);
-    }, 620);
+    }, 360);
     return () => window.clearTimeout(timer);
   }, [drawer]);
 
@@ -150,11 +173,31 @@ export function AppointmentDrawer({
       durationMinutes,
       existing?.id
     ).slice(0, 4);
-  }, [conflict.hasConflict, appointments, clinicianId, date, durationMinutes, existing?.id]);
+  }, [
+    conflict.hasConflict,
+    appointments,
+    clinicianId,
+    date,
+    durationMinutes,
+    existing?.id,
+  ]);
+
+  const clinicianById = useMemo(
+    () => new Map(clinicians.map((c) => [c.id, c])),
+    [clinicians]
+  );
 
   if (!isMounted) return null;
 
   const isEdit = drawer?.mode === "edit" && Boolean(existing);
+  const hasSlotMove =
+    isEdit &&
+    existing &&
+    (existing.clinicianId !== clinicianId ||
+      existing.date !== date ||
+      existing.startMinutes !== startMinutes ||
+      existing.durationMinutes !== durationMinutes);
+
   const canSubmit =
     Boolean(patientName.trim()) &&
     Boolean(title.trim()) &&
@@ -200,6 +243,13 @@ export function AppointmentDrawer({
     closeDrawer();
   };
 
+  const primaryConflict = conflict.conflictingAppointments[0];
+  const prevClinicianName = existing
+    ? clinicianById.get(existing.clinicianId)?.name ?? "Clinician"
+    : "";
+  const nextClinicianName =
+    clinicianById.get(clinicianId)?.name ?? "Clinician";
+
   return (
     <div
       role="dialog"
@@ -207,7 +257,7 @@ export function AppointmentDrawer({
       aria-labelledby="appointment-drawer-title"
       aria-hidden={!drawer}
       onClick={closeDrawer}
-      className={`drawer-backdrop fixed inset-0 z-50 flex justify-end bg-slate-950/45 backdrop-blur-[2px] ${
+      className={`drawer-backdrop fixed inset-0 z-50 flex justify-end bg-[#171b20]/40 ${
         isVisible
           ? "pointer-events-auto opacity-100"
           : "pointer-events-none opacity-0"
@@ -216,56 +266,60 @@ export function AppointmentDrawer({
       <div
         onClick={(e) => e.stopPropagation()}
         data-open={isVisible}
-        className="drawer-panel flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
+        className="drawer-panel flex h-full w-full max-w-md flex-col border-l border-[var(--border-subtle)] bg-[var(--bg-surface-raised)] shadow-2xl"
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+        <div className="flex items-start justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-4">
           <div>
-            <h3
+            <h2
               id="appointment-drawer-title"
-              className="text-base font-bold text-slate-950"
+              className="ts-title text-lg text-[var(--text-primary)]"
             >
               {isEdit ? "Edit Appointment" : "New Appointment"}
-            </h3>
-            <p className="text-xs text-slate-500">
-              Instant conflict checking &amp; optimistic TanStack Query sync
+            </h2>
+            <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
+              Checks clinician availability before saving
             </p>
           </div>
           <button
             type="button"
             onClick={closeDrawer}
             aria-label="Close appointment drawer"
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+            className="rounded-lg p-1.5 text-[var(--text-secondary)] hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)]"
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="flex flex-1 flex-col overflow-y-auto p-5">
+        <form
+          onSubmit={handleSubmit}
+          className="flex flex-1 flex-col overflow-y-auto p-5"
+        >
           <div className="space-y-4">
             <div>
               <label
                 htmlFor="patient-name"
-                className="block text-xs font-semibold text-slate-700"
+                className="block text-sm font-medium text-[var(--text-primary)]"
               >
                 Patient Name
               </label>
               <input
+                ref={patientInputRef}
                 id="patient-name"
                 type="text"
                 required
                 value={patientName}
                 onChange={(e) => setPatientName(e.target.value)}
                 placeholder="e.g., Jordan Alvarez"
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-raised)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="visit-title"
-                className="block text-xs font-semibold text-slate-700"
+                className="block text-sm font-medium text-[var(--text-primary)]"
               >
                 Visit Reason
               </label>
@@ -276,15 +330,15 @@ export function AppointmentDrawer({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g., Cardiology Follow-Up"
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-raised)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="clinician-select"
-                  className="block text-xs font-semibold text-slate-700"
+                  className="block text-sm font-medium text-[var(--text-primary)]"
                 >
                   Clinician
                 </label>
@@ -292,7 +346,7 @@ export function AppointmentDrawer({
                   id="clinician-select"
                   value={clinicianId}
                   onChange={(e) => setClinicianId(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-raised)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
                 >
                   {clinicians.map((doc) => (
                     <option key={doc.id} value={doc.id}>
@@ -305,7 +359,7 @@ export function AppointmentDrawer({
               <div>
                 <label
                   htmlFor="visit-type"
-                  className="block text-xs font-semibold text-slate-700"
+                  className="block text-sm font-medium text-[var(--text-primary)]"
                 >
                   Type
                 </label>
@@ -313,7 +367,7 @@ export function AppointmentDrawer({
                   id="visit-type"
                   value={type}
                   onChange={(e) => setType(e.target.value as AppointmentType)}
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-raised)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
                 >
                   <option value="consultation">Consultation</option>
                   <option value="follow-up">Follow-Up</option>
@@ -323,11 +377,11 @@ export function AppointmentDrawer({
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div>
                 <label
                   htmlFor="visit-date"
-                  className="block text-xs font-semibold text-slate-700"
+                  className="block text-sm font-medium text-[var(--text-primary)]"
                 >
                   Date
                 </label>
@@ -337,14 +391,14 @@ export function AppointmentDrawer({
                   required
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-200 px-2.5 py-2 text-xs text-slate-900 focus:border-indigo-500 focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-raised)] px-2.5 py-2 text-sm text-[var(--text-primary)] tabular-nums focus:border-[var(--accent-primary)] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="visit-start"
-                  className="block text-xs font-semibold text-slate-700"
+                  className="block text-sm font-medium text-[var(--text-primary)]"
                 >
                   Start Time
                 </label>
@@ -352,7 +406,7 @@ export function AppointmentDrawer({
                   id="visit-start"
                   value={startMinutes}
                   onChange={(e) => setStartMinutes(Number(e.target.value))}
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-900 focus:border-indigo-500 focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-raised)] px-2.5 py-2 text-sm text-[var(--text-primary)] tabular-nums focus:border-[var(--accent-primary)] focus:outline-none"
                 >
                   {TIME_OPTIONS.map((m) => (
                     <option key={m} value={m}>
@@ -365,7 +419,7 @@ export function AppointmentDrawer({
               <div>
                 <label
                   htmlFor="visit-duration"
-                  className="block text-xs font-semibold text-slate-700"
+                  className="block text-sm font-medium text-[var(--text-primary)]"
                 >
                   Duration
                 </label>
@@ -373,7 +427,7 @@ export function AppointmentDrawer({
                   id="visit-duration"
                   value={durationMinutes}
                   onChange={(e) => setDurationMinutes(Number(e.target.value))}
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-900 focus:border-indigo-500 focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-raised)] px-2.5 py-2 text-sm text-[var(--text-primary)] tabular-nums focus:border-[var(--accent-primary)] focus:outline-none"
                 >
                   {DURATIONS.map((d) => (
                     <option key={d} value={d}>
@@ -388,53 +442,90 @@ export function AppointmentDrawer({
               <div>
                 <label
                   htmlFor="visit-status"
-                  className="block text-xs font-semibold text-slate-700"
+                  className="block text-sm font-medium text-[var(--text-primary)]"
                 >
                   Status
                 </label>
                 <select
                   id="visit-status"
                   value={status}
-                  onChange={(e) => setStatus(e.target.value as AppointmentStatus)}
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+                  onChange={(e) =>
+                    setStatus(e.target.value as AppointmentStatus)
+                  }
+                  className="mt-1.5 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-raised)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
                 >
                   <option value="scheduled">Scheduled</option>
-                  <option value="checked-in">Checked In</option>
+                  <option value="checked-in">Checked in</option>
                   <option value="completed">Completed</option>
                   <option value="cancelled">Cancelled</option>
                 </select>
               </div>
             )}
 
-            {/* Live Conflict Engine Status Banner */}
+            {/* Move effect preview: shows freed slot and filled slot before confirmation */}
+            {hasSlotMove && existing && (
+              <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-axis)] px-3.5 py-3 text-sm tabular-nums">
+                <p className="font-medium text-[var(--text-primary)]">
+                  Move summary
+                </p>
+                <dl className="mt-1.5 space-y-1 text-xs text-[var(--text-secondary)]">
+                  <div className="flex gap-2">
+                    <dt className="w-11 shrink-0 font-medium text-[var(--text-muted)]">
+                      Frees
+                    </dt>
+                    <dd>
+                      {prevClinicianName} ·{" "}
+                      {formatTimeRange(
+                        existing.startMinutes,
+                        existing.durationMinutes
+                      )}
+                      {existing.date !== date ? ` (${existing.date})` : ""}
+                    </dd>
+                  </div>
+                  <div className="flex gap-2">
+                    <dt className="w-11 shrink-0 font-medium text-[var(--text-muted)]">
+                      Fills
+                    </dt>
+                    <dd className="font-medium text-[var(--text-primary)]">
+                      {nextClinicianName} ·{" "}
+                      {formatTimeRange(startMinutes, durationMinutes)}
+                      {existing.date !== date ? ` (${date})` : ""}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            )}
+
+            {/* Live Conflict Engine Status Banner (texture + text) */}
             {conflict.hasConflict ? (
               <div
                 role="alert"
-                className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-900"
+                className="ts-conflict-hatch rounded-lg border p-3.5 text-sm"
               >
-                <div className="flex items-center gap-2 font-bold">
-                  <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600" />
+                <div className="flex items-start gap-2 font-semibold">
+                  <AlertTriangle
+                    className="mt-0.5 h-4 w-4 shrink-0"
+                    aria-hidden="true"
+                  />
                   <span>
-                    Conflict with{" "}
-                    {conflict.conflictingAppointments[0]?.patientName} (
-                    {formatMinutes(
-                      conflict.conflictingAppointments[0]?.startMinutes ?? 540
+                    Conflict with {primaryConflict?.patientName} (
+                    {formatTimeRange(
+                      primaryConflict?.startMinutes ?? 540,
+                      primaryConflict?.durationMinutes ?? 30
                     )}
                     )
                   </span>
                 </div>
                 {suggestedSlots.length > 0 && (
                   <div className="mt-2.5">
-                    <p className="text-[11px] text-rose-700">
-                      Next available slots:
-                    </p>
+                    <p className="text-xs font-medium">Next available slots:</p>
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
                       {suggestedSlots.map((slot) => (
                         <button
                           key={slot}
                           type="button"
                           onClick={() => setStartMinutes(slot)}
-                          className="rounded-lg border border-rose-200 bg-white px-2 py-1 font-mono text-[11px] font-semibold text-rose-800 hover:bg-rose-100"
+                          className="rounded-md border border-[var(--conflict-border)] bg-white px-2.5 py-1 text-xs font-semibold text-[var(--conflict-ink)] tabular-nums hover:bg-[var(--conflict-bg)]"
                         >
                           {formatMinutes(slot)}
                         </button>
@@ -444,8 +535,11 @@ export function AppointmentDrawer({
                 )}
               </div>
             ) : (
-              <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-xs font-medium text-emerald-800">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+              <div className="flex items-center gap-2 rounded-lg border border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] px-3.5 py-2.5 text-sm font-medium text-[var(--status-ok-ink)]">
+                <CheckCircle2
+                  className="h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                />
                 <span>Slot available — zero scheduling conflicts</span>
               </div>
             )}
@@ -453,7 +547,7 @@ export function AppointmentDrawer({
             <div>
               <label
                 htmlFor="visit-notes"
-                className="block text-xs font-semibold text-slate-700"
+                className="block text-sm font-medium text-[var(--text-primary)]"
               >
                 Clinical Notes (optional)
               </label>
@@ -463,21 +557,21 @@ export function AppointmentDrawer({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Preparation details, lab results, or telehealth link..."
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-raised)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
               />
             </div>
           </div>
 
           {/* Footer Actions */}
-          <div className="mt-auto flex items-center justify-between gap-3 border-t border-slate-200 pt-4">
+          <div className="mt-6 flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
             {isEdit ? (
               <button
                 type="button"
                 onClick={handleDelete}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-50"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--conflict-border)] bg-[var(--bg-surface-raised)] px-3 py-2 text-sm font-medium text-[var(--conflict-ink)] hover:bg-[var(--conflict-bg)]"
               >
-                <Trash2 className="h-3.5 w-3.5" />
-                Delete
+                <Trash2 className="h-4 w-4" aria-hidden="true" />
+                <span>Delete</span>
               </button>
             ) : (
               <span />
@@ -487,14 +581,14 @@ export function AppointmentDrawer({
               <button
                 type="button"
                 onClick={closeDrawer}
-                className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-raised)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-muted)]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={!canSubmit}
-                className="rounded-xl bg-slate-950 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-600 disabled:cursor-not-allowed disabled:opacity-40"
+                className="ts-button"
               >
                 {isEdit ? "Save Changes" : "Book Appointment"}
               </button>

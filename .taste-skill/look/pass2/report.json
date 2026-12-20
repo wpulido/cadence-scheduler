@@ -1,0 +1,216 @@
+{
+ "format": "taste-look/1",
+ "kind": "dashboard",
+ "views": [
+  {
+   "height": 900,
+   "width": 1440,
+   "reduced": false,
+   "scroll": 987,
+   "firstBytes": 173180,
+   "samples": 80,
+   "shape": {
+    "heading": [
+     4,
+     6,
+     40,
+     4
+    ],
+    "media": null,
+    "action": [
+     32,
+     39,
+     21,
+     14
+    ],
+    "rhythm": [],
+    "tones": [
+     29,
+     30,
+     30,
+     30,
+     30,
+     28,
+     30,
+     31,
+     30,
+     31,
+     31,
+     31,
+     30,
+     31,
+     31,
+     31,
+     31,
+     31,
+     30,
+     31,
+     31,
+     31,
+     32,
+     31
+    ],
+    "accent": null
+   },
+   "controls": 105,
+   "findings": [],
+   "counts": {},
+   "inspectMs": 1164,
+   "image": "desktop.jpg",
+   "frames": [
+    0,
+    494,
+    987
+   ],
+   "elapsedMs": 1305
+  },
+  {
+   "height": 844,
+   "width": 390,
+   "reduced": false,
+   "scroll": 2209,
+   "firstBytes": 140361,
+   "samples": 88,
+   "shape": {
+    "heading": [
+     4,
+     5,
+     93,
+     3
+    ],
+    "media": null,
+    "action": [
+     12,
+     85,
+     60,
+     8
+    ],
+    "rhythm": []
+   },
+   "controls": 63,
+   "findings": [],
+   "counts": {},
+   "inspectMs": 978,
+   "image": "phone.jpg",
+   "frames": [
+    0,
+    552,
+    1105,
+    1657,
+    2209
+   ],
+   "elapsedMs": 1199
+  },
+  {
+   "height": 768,
+   "width": 1024,
+   "reduced": false,
+   "scroll": 1116,
+   "firstBytes": 140361,
+   "samples": 80,
+   "shape": {
+    "heading": [
+     2,
+     6,
+     42,
+     4
+    ],
+    "media": null,
+    "action": [
+     32,
+     44,
+     21,
+     16
+    ],
+    "rhythm": []
+   },
+   "controls": 105,
+   "findings": [],
+   "counts": {},
+   "inspectMs": 1065,
+   "image": "1024x768.jpg",
+   "elapsedMs": 1113
+  },
+  {
+   "height": 1024,
+   "width": 768,
+   "reduced": false,
+   "scroll": 701,
+   "firstBytes": 140361,
+   "samples": 100,
+   "shape": {
+    "heading": [
+     2,
+     4,
+     96,
+     3
+    ],
+    "media": null,
+    "action": [
+     54,
+     73,
+     31,
+     6
+    ],
+    "rhythm": []
+   },
+   "controls": 63,
+   "findings": [],
+   "counts": {},
+   "inspectMs": 955,
+   "image": "768x1024.jpg",
+   "elapsedMs": 976
+  },
+  {
+   "height": 720,
+   "width": 320,
+   "reduced": true,
+   "scroll": 3158,
+   "firstBytes": 140361,
+   "samples": 82,
+   "shape": {
+    "heading": [
+     4,
+     6,
+     91,
+     7
+    ],
+    "media": null,
+    "action": [
+     10,
+     61,
+     81,
+     5
+    ],
+    "rhythm": []
+   },
+   "controls": 63,
+   "findings": [],
+   "counts": {},
+   "inspectMs": 982,
+   "image": "320x720.jpg",
+   "reflow": [
+    {
+     "standard": 16,
+     "root": 16,
+     "extra": 0
+    },
+    {
+     "standard": 20,
+     "root": 20,
+     "extra": 0
+    },
+    {
+     "standard": 32,
+     "root": 32,
+     "extra": 0
+    }
+   ],
+   "elapsedMs": 1191
+  }
+ ],
+ "readyMs": 2073,
+ "sampledMs": 7857,
+ "elapsedMs": 8453,
+ "overview": "overview.jpg"
+}
