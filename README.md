@@ -1,5 +1,8 @@
 # Cadence — Clinical & Team Resource Scheduler
 
+**Live Demo:** [https://cadence-scheduler-theta.vercel.app](https://cadence-scheduler-theta.vercel.app/)  
+**Portfolio:** [https://portfolio-wp-beige.vercel.app](https://portfolio-wp-beige.vercel.app/)
+
 An open-source **Senior Frontend reference architecture** demonstrating multi-resource clinical scheduling, pure conflict-detection algorithms, **TanStack Query v5 optimistic updates with automatic rollback**, **Zustand UI state separation**, keyboard navigation, and automated CI testing.
 
 Built by **[Wistremiro Pulido](https://portfolio-wp-beige.vercel.app/)** with **Next.js 15 (App Router)**, **React 19**, **strict TypeScript**, **Tailwind CSS v4**, and **Vitest**.
