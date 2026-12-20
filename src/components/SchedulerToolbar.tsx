@@ -178,7 +178,7 @@ export function SchedulerToolbar({ searchInputRef }: SchedulerToolbarProps) {
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Filter patient or reason... (press /)"
             aria-label="Search appointments"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-1.5 pr-3 pl-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-1.5 pr-3 pl-8 text-xs font-medium text-slate-900 placeholder:text-slate-500 focus:border-indigo-500 focus:bg-white focus:outline-none"
           />
         </div>
 
@@ -188,10 +188,10 @@ export function SchedulerToolbar({ searchInputRef }: SchedulerToolbarProps) {
               key={opt.value}
               type="button"
               onClick={() => setStatusFilter(opt.value)}
-              className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
+              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
                 statusFilter === opt.value
                   ? "bg-indigo-600 text-white"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200/80 hover:text-slate-900"
+                  : "bg-slate-100 text-slate-700 hover:bg-slate-200/80 hover:text-slate-950"
               }`}
             >
               {opt.label}

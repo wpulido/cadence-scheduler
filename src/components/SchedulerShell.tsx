@@ -126,7 +126,7 @@ export function SchedulerShell() {
               <h1 className="text-base font-bold tracking-tight text-slate-950">
                 Cadence Scheduler
               </h1>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs font-medium text-slate-600">
                 Clinical Resource Calendar · TanStack Query Optimistic UI + Zustand
               </p>
             </div>
@@ -136,22 +136,22 @@ export function SchedulerShell() {
           <div className="flex flex-wrap items-center gap-3 text-xs">
             <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5">
               <CalendarClock className="h-3.5 w-3.5 text-indigo-600" />
-              <span className="text-slate-500">Day visits:</span>
-              <strong className="font-mono text-slate-900 tabular-nums">
+              <span className="font-medium text-slate-600">Day visits:</span>
+              <strong className="font-mono font-bold text-slate-950 tabular-nums">
                 {dayMetrics.total}
               </strong>
             </div>
             <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5">
               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-              <span className="text-slate-500">Checked in:</span>
-              <strong className="font-mono text-slate-900 tabular-nums">
+              <span className="font-medium text-slate-600">Checked in:</span>
+              <strong className="font-mono font-bold text-slate-950 tabular-nums">
                 {dayMetrics.checkedIn}
               </strong>
             </div>
             <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5">
               <Activity className="h-3.5 w-3.5 text-amber-600" />
-              <span className="text-slate-500">Open 30m slots:</span>
-              <strong className="font-mono text-slate-900 tabular-nums">
+              <span className="font-medium text-slate-600">Open 30m slots:</span>
+              <strong className="font-mono font-bold text-slate-950 tabular-nums">
                 {dayMetrics.openSlots}
               </strong>
             </div>
@@ -162,7 +162,7 @@ export function SchedulerShell() {
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
         {/* Clinician Filter Bar */}
         <div className="mb-4 flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700">
             <Users className="h-3.5 w-3.5" />
             Clinicians:
           </span>
@@ -184,10 +184,10 @@ export function SchedulerShell() {
                 key={doc.id}
                 type="button"
                 onClick={() => toggleClinician(doc.id)}
-                className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                className={`rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
                   active
                     ? "border-indigo-600 bg-indigo-600 text-white"
-                    : "border-slate-200 bg-white text-slate-700 hover:border-indigo-300"
+                    : "border-slate-200 bg-white text-slate-800 hover:border-indigo-300"
                 }`}
               >
                 {doc.name}
@@ -234,7 +234,7 @@ export function SchedulerShell() {
         </section>
 
         {/* Keyboard Shortcuts Legend */}
-        <footer className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <footer className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-600">
           <div className="flex flex-wrap items-center gap-3">
             <span>
               Shortcuts: <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-[10px]">N</kbd> New

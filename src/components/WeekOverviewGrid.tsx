@@ -59,7 +59,7 @@ export function WeekOverviewGrid({
                 }}
                 className="text-left transition-colors hover:text-indigo-600"
               >
-                <span className="block font-mono text-[10px] font-semibold text-slate-500 uppercase">
+                <span className="block font-mono text-[10px] font-bold text-slate-600 uppercase">
                   {weekday} · {month}
                 </span>
                 <span
@@ -86,7 +86,7 @@ export function WeekOverviewGrid({
             {/* Day Appointment List */}
             <div className="flex-1 space-y-2 p-2.5">
               {dayAppts.length === 0 ? (
-                <p className="py-8 text-center text-xs text-slate-400">
+                <p className="py-8 text-center text-xs font-medium text-slate-500">
                   No visits scheduled
                 </p>
               ) : (
@@ -102,11 +102,11 @@ export function WeekOverviewGrid({
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1.5">
-                        <span className="font-mono text-[10px] font-semibold text-slate-500 tabular-nums">
+                        <span className="font-mono text-[10px] font-semibold text-slate-600 tabular-nums">
                           {formatMinutes(appt.startMinutes)}
                         </span>
                         {doc && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-medium text-slate-600">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-700">
                             <span
                               className={`h-2 w-2 rounded-full ${
                                 DOT_COLOR[doc.accent]
@@ -116,10 +116,10 @@ export function WeekOverviewGrid({
                           </span>
                         )}
                       </div>
-                      <p className="mt-1 truncate text-xs font-bold text-slate-900">
+                      <p className="mt-1 truncate text-xs font-bold text-slate-950">
                         {appt.patientName}
                       </p>
-                      <p className="truncate text-[11px] text-slate-500">
+                      <p className="truncate text-[11px] font-medium text-slate-600">
                         {appt.title}
                       </p>
                     </button>

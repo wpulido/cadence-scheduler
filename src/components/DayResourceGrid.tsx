@@ -111,7 +111,7 @@ export function DayResourceGrid({
             gridTemplateColumns: `80px repeat(${clinicians.length}, minmax(180px, 1fr))`,
           }}
         >
-          <div className="flex items-center justify-center border-r border-slate-200 px-2 py-3 font-mono text-[11px] font-semibold text-slate-500 uppercase">
+          <div className="flex items-center justify-center border-r border-slate-200 px-2 py-3 font-mono text-[11px] font-bold text-slate-600 uppercase">
             Time
           </div>
           {clinicians.map((doc) => {
@@ -124,10 +124,10 @@ export function DayResourceGrid({
                 className="flex items-center justify-between border-r border-slate-200 px-3 py-3 last:border-r-0"
               >
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-bold text-slate-900">
+                  <p className="truncate text-sm font-bold text-slate-950">
                     {doc.name}
                   </p>
-                  <p className="truncate text-xs text-slate-500">
+                  <p className="truncate text-xs font-medium text-slate-600">
                     {doc.specialty} · {doc.room}
                   </p>
                 </div>
@@ -152,7 +152,7 @@ export function DayResourceGrid({
               <div
                 key={minutes}
                 style={{ height: PIXELS_PER_30_MIN }}
-                className="flex items-start justify-end border-b border-slate-100 pr-2.5 pt-1 font-mono text-[11px] text-slate-400 tabular-nums"
+                className="flex items-start justify-end border-b border-slate-100 pr-2.5 pt-1 font-mono text-[11px] font-medium text-slate-500 tabular-nums"
               >
                 {minutes % 60 === 0 ? formatMinutes(minutes) : ""}
               </div>
@@ -227,7 +227,7 @@ export function DayResourceGrid({
                           <p className="truncate text-xs font-bold leading-tight">
                             {appt.patientName}
                           </p>
-                          <p className="mt-0.5 truncate text-[11px] opacity-80">
+                          <p className="mt-0.5 truncate text-[11px] font-medium opacity-90">
                             {appt.title}
                           </p>
                         </div>
@@ -241,7 +241,7 @@ export function DayResourceGrid({
                       </div>
 
                       <div className="flex items-center justify-between gap-1 pt-1">
-                        <span className="inline-flex items-center gap-1 font-mono text-[10px] opacity-75 tabular-nums">
+                        <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold opacity-85 tabular-nums">
                           <Clock className="h-2.5 w-2.5" />
                           {formatTimeRange(appt.startMinutes, appt.durationMinutes)}
                         </span>
