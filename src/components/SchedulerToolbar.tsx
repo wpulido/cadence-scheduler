@@ -7,9 +7,11 @@ import {
   ChevronLeft,
   ChevronRight,
   Plus,
+  RotateCcw,
   Search,
 } from "lucide-react";
 import { useSchedulerStore } from "@/store/useSchedulerStore";
+import { useResetDemoData } from "@/hooks/useAppointments";
 import { parseIsoDate } from "@/lib/scheduling";
 import type { AppointmentStatus } from "@/types/scheduler";
 
@@ -39,6 +41,7 @@ export function SchedulerToolbar({ searchInputRef }: SchedulerToolbarProps) {
   const setSearchQuery = useSchedulerStore((s) => s.setSearchQuery);
   const setSimulateApiError = useSchedulerStore((s) => s.setSimulateApiError);
   const openCreateDrawer = useSchedulerStore((s) => s.openCreateDrawer);
+  const resetDemoMutation = useResetDemoData();
 
   const dateObj = parseIsoDate(selectedDate);
   const formattedHeading = dateObj.toLocaleDateString("en-US", {
@@ -135,6 +138,18 @@ export function SchedulerToolbar({ searchInputRef }: SchedulerToolbarProps) {
               }`}
             />
             <span>{simulateApiError ? "API Error: ON" : "Simulate Error"}</span>
+          </button>
+
+          {/* Reset Demo Data */}
+          <button
+            type="button"
+            onClick={() => resetDemoMutation.mutate()}
+            disabled={resetDemoMutation.isPending}
+            title="Restore initial seeded appointments in localStorage"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-900 disabled:opacity-50"
+          >
+            <RotateCcw className="h-3.5 w-3.5 text-slate-400" />
+            <span>Reset Demo</span>
           </button>
 
           {/* Book Appointment */}

@@ -36,7 +36,7 @@ export const CLINICIANS: Clinician[] = [
   },
 ];
 
-function createSeedAppointments(): Appointment[] {
+export function createSeedAppointments(): Appointment[] {
   const today = toIsoDate(new Date());
   const week = getWorkWeekDates(today);
   const mon = week[0] ?? today;

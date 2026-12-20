@@ -2,32 +2,24 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSchedulerStore } from "@/store/useSchedulerStore";
+import {
+  scheduleRepository,
+  type SchedulePayload,
+} from "@/lib/scheduleRepository";
 import type {
   Appointment,
-  Clinician,
   CreateAppointmentInput,
   UpdateAppointmentInput,
 } from "@/types/scheduler";
 
-export interface ScheduleResponse {
-  clinicians: Clinician[];
-  appointments: Appointment[];
-}
+export type ScheduleResponse = SchedulePayload;
 
 export const SCHEDULE_QUERY_KEY = ["schedule"] as const;
-
-async function fetchSchedule(): Promise<ScheduleResponse> {
-  const res = await fetch("/api/appointments", { cache: "no-store" });
-  if (!res.ok) {
-    throw new Error("Failed to load clinical schedule.");
-  }
-  return (await res.json()) as ScheduleResponse;
-}
 
 export function useScheduleQuery() {
   return useQuery({
     queryKey: SCHEDULE_QUERY_KEY,
-    queryFn: fetchSchedule,
+    queryFn: () => scheduleRepository.fetchSchedule(),
     staleTime: 30_000,
   });
 }
@@ -39,22 +31,7 @@ export function useCreateAppointment() {
   return useMutation({
     mutationFn: async (input: CreateAppointmentInput) => {
       const simulateError = useSchedulerStore.getState().simulateApiError;
-      const res = await fetch("/api/appointments", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-simulate-error": String(simulateError),
-        },
-        body: JSON.stringify(input),
-      });
-      const data = (await res.json()) as {
-        appointment?: Appointment;
-        error?: string;
-      };
-      if (!res.ok || !data.appointment) {
-        throw new Error(data.error ?? "Failed to create appointment.");
-      }
-      return data.appointment;
+      return scheduleRepository.createAppointment(input, { simulateError });
     },
     onMutate: async (input) => {
       await queryClient.cancelQueries({ queryKey: SCHEDULE_QUERY_KEY });
@@ -107,23 +84,7 @@ export function useUpdateAppointment() {
   return useMutation({
     mutationFn: async (input: UpdateAppointmentInput) => {
       const simulateError = useSchedulerStore.getState().simulateApiError;
-      const { id, ...body } = input;
-      const res = await fetch(`/api/appointments/${id}`, {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          "x-simulate-error": String(simulateError),
-        },
-        body: JSON.stringify(body),
-      });
-      const data = (await res.json()) as {
-        appointment?: Appointment;
-        error?: string;
-      };
-      if (!res.ok || !data.appointment) {
-        throw new Error(data.error ?? "Failed to update appointment.");
-      }
-      return data.appointment;
+      return scheduleRepository.updateAppointment(input, { simulateError });
     },
     onMutate: async (input) => {
       await queryClient.cancelQueries({ queryKey: SCHEDULE_QUERY_KEY });
@@ -172,17 +133,7 @@ export function useDeleteAppointment() {
   return useMutation({
     mutationFn: async (id: string) => {
       const simulateError = useSchedulerStore.getState().simulateApiError;
-      const res = await fetch(`/api/appointments/${id}`, {
-        method: "DELETE",
-        headers: {
-          "x-simulate-error": String(simulateError),
-        },
-      });
-      const data = (await res.json()) as { deletedId?: string; error?: string };
-      if (!res.ok) {
-        throw new Error(data.error ?? "Failed to delete appointment.");
-      }
-      return id;
+      return scheduleRepository.deleteAppointment(id, { simulateError });
     },
     onMutate: async (id) => {
       await queryClient.cancelQueries({ queryKey: SCHEDULE_QUERY_KEY });
@@ -217,6 +168,23 @@ export function useDeleteAppointment() {
     },
     onSettled: () => {
       void queryClient.invalidateQueries({ queryKey: SCHEDULE_QUERY_KEY });
+    },
+  });
+}
+
+export function useResetDemoData() {
+  const queryClient = useQueryClient();
+  const pushToast = useSchedulerStore((s) => s.pushToast);
+
+  return useMutation({
+    mutationFn: () => scheduleRepository.resetDemoData(),
+    onSuccess: (payload) => {
+      queryClient.setQueryData(SCHEDULE_QUERY_KEY, payload);
+      pushToast({
+        variant: "info",
+        title: "Demo data restored",
+        description: "Schedule reset to the initial clinical dataset.",
+      });
     },
   });
 }

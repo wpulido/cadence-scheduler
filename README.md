@@ -27,8 +27,9 @@ Built by **[Wistremiro Pulido](https://portfolio-wp-beige.vercel.app/)** with **
 - All interval overlap, workday boundary, and slot-suggestion logic lives in pure TypeScript functions shared by **both** the client booking drawer (instant UI feedback) and Next.js Route Handlers (authoritative HTTP `409 Conflict` / `422 Unprocessable Entity` enforcement).
 - Complexity is $O(n)$ per conflict check over appointments in scope—zero external calendar library bloat and 100% unit-testable in milliseconds.
 
-### 3. Zero-Config Demo Backend
-- Next.js Route Handlers (`/api/appointments`, `/api/appointments/[id]`) operate on a seeded in-memory store with realistic clinical appointments so the project runs immediately locally or on Vercel with zero external database credentials required.
+### 3. Browser-Isolated Persistence via Repository Adapter (`src/lib/scheduleRepository.ts`)
+- Public recruiter demos backed by a single unauthenticated shared database suffer from cross-visitor pollution and free-tier DB hibernation.
+- Instead, TanStack Query talks to a decoupled async `scheduleRepository` backed by `localStorage` (with a one-click **Reset Demo** action and realistic latency/error simulation). Each visitor gets a clean, persistent personal sandbox across page reloads on Vercel, while swapping to REST (`/api/appointments`, included as reference Route Handlers) or Postgres requires changing only the repository adapter.
 
 ---
 
