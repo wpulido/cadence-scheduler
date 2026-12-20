@@ -24,3 +24,19 @@ body {
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+.drawer-panel {
+  transition: transform 0.6s cubic-bezier(0.87, 0, 0.13, 1);
+  will-change: transform;
+}
+
+.drawer-backdrop {
+  transition: opacity 0.45s cubic-bezier(0.87, 0, 0.13, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer-panel,
+  .drawer-backdrop {
+    transition-duration: 0.01ms;
+  }
+}

@@ -50,6 +50,9 @@ export function AppointmentDrawer({
   const updateMutation = useUpdateAppointment();
   const deleteMutation = useDeleteAppointment();
 
+  const [isMounted, setIsMounted] = useState(Boolean(drawer));
+  const [isVisible, setIsVisible] = useState(false);
+
   const existing = useMemo(
     () =>
       drawer?.mode === "edit"
@@ -57,6 +60,29 @@ export function AppointmentDrawer({
         : undefined,
     [drawer, appointments]
   );
+
+  // Smooth mount -> slide-in -> slide-out -> unmount lifecycle
+  useEffect(() => {
+    if (drawer) {
+      setIsMounted(true);
+      let raf2 = 0;
+      const raf1 = requestAnimationFrame(() => {
+        raf2 = requestAnimationFrame(() => {
+          setIsVisible(true);
+        });
+      });
+      return () => {
+        cancelAnimationFrame(raf1);
+        cancelAnimationFrame(raf2);
+      };
+    }
+
+    setIsVisible(false);
+    const timer = window.setTimeout(() => {
+      setIsMounted(false);
+    }, 620);
+    return () => window.clearTimeout(timer);
+  }, [drawer]);
 
   const [clinicianId, setClinicianId] = useState(clinicians[0]?.id ?? "");
   const [patientName, setPatientName] = useState("");
@@ -126,9 +152,9 @@ export function AppointmentDrawer({
     ).slice(0, 4);
   }, [conflict.hasConflict, appointments, clinicianId, date, durationMinutes, existing?.id]);
 
-  if (!drawer) return null;
+  if (!isMounted) return null;
 
-  const isEdit = drawer.mode === "edit" && Boolean(existing);
+  const isEdit = drawer?.mode === "edit" && Boolean(existing);
   const canSubmit =
     Boolean(patientName.trim()) &&
     Boolean(title.trim()) &&
@@ -179,12 +205,19 @@ export function AppointmentDrawer({
       role="dialog"
       aria-modal="true"
       aria-labelledby="appointment-drawer-title"
+      aria-hidden={!drawer}
       onClick={closeDrawer}
-      className="fixed inset-0 z-50 flex justify-end bg-slate-950/45 backdrop-blur-[2px]"
+      className={`drawer-backdrop fixed inset-0 z-50 flex justify-end bg-slate-950/45 backdrop-blur-[2px] ${
+        isVisible
+          ? "pointer-events-auto opacity-100"
+          : "pointer-events-none opacity-0"
+      }`}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
+        className={`drawer-panel flex h-full w-full max-w-md flex-col bg-white shadow-2xl ${
+          isVisible ? "translate-x-0" : "translate-x-full"
+        }`}
       >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
