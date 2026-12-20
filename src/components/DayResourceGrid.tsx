@@ -103,12 +103,12 @@ export function DayResourceGrid({
 
   return (
     <div className="overflow-x-auto bg-white">
-      <div className="min-w-[720px]">
+      <div className="min-w-[840px]">
         {/* Sticky Clinician Column Headers */}
         <div
           className="grid border-b border-slate-200 bg-slate-50/90"
           style={{
-            gridTemplateColumns: `80px repeat(${clinicians.length}, minmax(180px, 1fr))`,
+            gridTemplateColumns: `80px repeat(${clinicians.length}, minmax(220px, 1fr))`,
           }}
         >
           <div className="flex items-center justify-center border-r border-slate-200 px-2 py-3 font-mono text-[11px] font-bold text-slate-600 uppercase">
@@ -143,7 +143,7 @@ export function DayResourceGrid({
         <div
           className="grid"
           style={{
-            gridTemplateColumns: `80px repeat(${clinicians.length}, minmax(180px, 1fr))`,
+            gridTemplateColumns: `80px repeat(${clinicians.length}, minmax(220px, 1fr))`,
           }}
         >
           {/* Left Time Axis */}
@@ -241,8 +241,8 @@ export function DayResourceGrid({
                       </div>
 
                       <div className="flex items-center justify-between gap-1 pt-1">
-                        <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold opacity-85 tabular-nums">
-                          <Clock className="h-2.5 w-2.5" />
+                        <span className="inline-flex items-center gap-1 whitespace-nowrap font-mono text-[10px] font-semibold opacity-85 tabular-nums">
+                          <Clock className="h-2.5 w-2.5 shrink-0" />
                           {formatTimeRange(appt.startMinutes, appt.durationMinutes)}
                         </span>
 

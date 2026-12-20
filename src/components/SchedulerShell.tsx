@@ -127,7 +127,7 @@ export function SchedulerShell() {
                 Cadence Scheduler
               </h1>
               <p className="text-xs font-medium text-slate-600">
-                Clinical Resource Calendar · TanStack Query Optimistic UI + Zustand
+                Clinical Resource Calendar
               </p>
             </div>
           </div>
