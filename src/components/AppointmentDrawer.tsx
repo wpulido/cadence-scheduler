@@ -215,9 +215,8 @@ export function AppointmentDrawer({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`drawer-panel flex h-full w-full max-w-md flex-col bg-white shadow-2xl ${
-          isVisible ? "translate-x-0" : "translate-x-full"
-        }`}
+        data-open={isVisible}
+        className="drawer-panel flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
       >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
