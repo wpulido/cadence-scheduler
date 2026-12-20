@@ -426,7 +426,7 @@ export function SchedulerShell() {
           </dl>
 
           {reconciledScope.clinicianCapacity.length > 0 && (
-            <ul className="flex flex-wrap gap-x-4 gap-y-1.5 border-t border-[var(--border-hairline)] pt-3 text-xs text-[var(--text-secondary)] tabular-nums">
+            <ul className="mt-auto flex flex-wrap gap-x-4 gap-y-1.5 border-t border-[var(--border-hairline)] pt-3 text-xs text-[var(--text-secondary)] tabular-nums">
               {reconciledScope.clinicianCapacity.map(({ doc, openSlots }) => (
                 <li key={doc.id} className="inline-flex items-center gap-1.5">
                   <span
@@ -521,7 +521,7 @@ export function SchedulerShell() {
             </span>
           </div>
 
-          <footer className="border-t border-[var(--border-hairline)] pt-3 text-xs text-[var(--text-muted)]">
+          <footer className="mt-auto border-t border-[var(--border-hairline)] pt-3 text-xs text-[var(--text-muted)]">
             Sample outpatient dataset · Built by Wistremiro Pulido
           </footer>
         </aside>
